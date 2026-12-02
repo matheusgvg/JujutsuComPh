@@ -1,0 +1,19 @@
+{
+  "name": "Arquivo Amaldiçoado",
+  "short_name": "Arquivo",
+  "description": "Arquivo interativo de feiticeiros e maldições inspirado em Jujutsu Kaisen.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0910",
+  "theme_color": "#0b0910",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

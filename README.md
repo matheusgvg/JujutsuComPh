@@ -1,87 +1,91 @@
 # Arquivo Amaldiçoado
 
-Uma página temática de **Jujutsu Kaisen**, criada como uma surpresa interativa em HTML, CSS e JavaScript puro.
+Uma página temática de **Jujutsu Kaisen** transformada em aplicativo móvel progressivo (PWA), criada como uma surpresa interativa em HTML, CSS e JavaScript puro.
 
-O projeto apresenta fichas de feiticeiros, expansões de domínio e uma animação de energia amaldiçoada. Ao tocar no selo **封** três vezes, uma mensagem especial é revelada em um domínio animado.
+O projeto apresenta fichas de feiticeiros, expansões de domínio, navegação por abas e uma animação de energia amaldiçoada. Ao tocar no selo **封** três vezes, uma mensagem especial é revelada em um domínio animado.
+
+## 📸 Preview
+
+Quando a captura estiver disponível em `assets/image1.png`, ela aparecerá aqui:
+
+![Preview do projeto](assets/image1.png)
 
 ## ✨ Destaques
 
-- Design responsivo para celular e desktop
-- Animação de partículas amaldiçoadas em canvas
+- Interface mobile-first com navegação inferior
+- Instalação como aplicativo PWA
+- Funcionamento offline por Service Worker
+- Reprodutor de música para `musica.mp3`
+- Barra de progresso da trilha
 - Fichas interativas com detalhes dos personagens
-- Expansões de domínio com destaque visual
-- Easter egg ativado por três toques no selo secreto
-- Animação especial com mensagem personalizada
-- Suporte a usuários com preferência por movimento reduzido
-- Sem dependências ou processo de build
+- Animações de partículas e Canvas
+- Easter egg ativado por três toques no selo
+- Vibração em dispositivos compatíveis
+- Suporte a áreas seguras de notch
+- Suporte a movimento reduzido
+- Sem framework ou processo de build
 
-## 📚 Conteúdo
+## 🚀 Executar localmente
 
-- Yuji Itadori
-- Satoru Gojo
-- Megumi Fushiguro
-- Nobara Kugisaki
-- Kento Nanami
-- Ryomen Sukuna
-- Vazio Infinito
-- Santuário Malevolente
-- Jardim das Sombras Quiméricas
-
-## 🚀 Como executar
-
-Como o projeto é composto por um único arquivo, você pode executá-lo de duas formas:
-
-### Abrir diretamente
-
-Abra o arquivo `index.html` no navegador.
-
-### Executar com servidor local
-
-Na pasta do projeto, use o Visual Studio Code com a extensão **Live Server** ou execute:
+Execute por um servidor HTTP. Abrir o arquivo diretamente pode restringir recursos da PWA e do áudio:
 
 ```powershell
 python -m http.server 5500
 ```
 
-Depois, acesse `http://localhost:5500` no navegador.
+Acesse:
 
-## 🌐 Publicar no GitHub Pages
+`http://localhost:5500`
 
-1. Faça o push deste repositório para o GitHub.
-2. Abra **Settings** no repositório.
-3. Acesse **Pages**.
-4. Em **Build and deployment**, selecione:
-   - **Source:** Deploy from a branch
-   - **Branch:** `main`
-   - **Folder:** `/ (root)`
-5. Salve e aguarde a publicação.
+## 🎵 Música de fundo
 
-A página poderá ser acessada em:
+Adicione um arquivo chamado `musica.mp3` na raiz do projeto:
 
-`https://matheusgvg.github.io/SofiaComPh/`
+```text
+JujutsuComPh/
+├── index.html
+├── musica.mp3
+├── manifest.webmanifest
+├── sw.js
+└── assets/
+    └── image1.png
+```
+
+O navegador inicia apenas pela interação do usuário, devido às regras de reprodução automática em dispositivos móveis.
+
+## 🌐 Publicar na Vercel
+
+1. Acesse o painel da Vercel e importe `matheusgvg/JujutsuComPh`.
+2. Preserve o diretório raiz como diretório do projeto.
+3. O framework pode ser definido como **Other**.
+4. Não é necessário build ou comando de saída.
+5. Publique o projeto.
+
+O arquivo `vercel.json` configura cache, tipos de arquivo e cabeçalhos básicos de segurança.
 
 ## 🛠️ Tecnologias
 
-- HTML5
-- CSS3
+- HTML5 semântico
+- CSS3 responsivo
 - JavaScript
 - Canvas API
+- Web Manifest
+- Service Worker
 - Google Fonts
 
-## 🎨 Personalização
+## 🎨 Estrutura
 
-Para alterar personagens, textos ou informações, edite as seções correspondentes no arquivo `index.html`.
-
-As cores principais podem ser configuradas nas variáveis CSS dentro de `:root`:
-
-- `--cursed`: energia amaldiçoada
-- `--blood`: cor vermelha dos selos
-- `--paper`: cor do texto principal
-- `--panel`: cor dos painéis
+- `index.html` — interface, estilos e comportamento
+- `manifest.webmanifest` — metadados da PWA
+- `sw.js` — cache e funcionamento offline
+- `favicon.svg` — ícone do aplicativo
+- `musica.mp3` — trilha adicionada pelo proprietário
+- `assets/image1.png` — captura para o preview
+- `vercel.json` — publicação e headers HTTP
 
 ## 📄 Licença
 
-Este projeto está licenciado sob a licença [MIT](LICENSE).
+Licenciado pela [MIT License](LICENSE).
 
 Copyright © 2026 Matheus Vieira.
 
