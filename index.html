@@ -1,0 +1,318 @@
+<title>Arquivo Amaldiçoado</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: arquivo da Escola Jujutsu — fichas de talismã empilhadas sobre fundo de energia amaldiçoada; um selo escondido abre o domínio. */
+:root{
+  color-scheme:dark;
+  --ink:#0b0910;      /* noite amaldiçoada */
+  --panel:#16121d;
+  --line:#2c2436;
+  --paper:#ece4d6;    /* papel de talismã */
+  --muted:#a69cb4;
+  --cursed:#8a5cff;   /* energia amaldiçoada */
+  --blood:#d4263b;    /* selo vermelho */
+  --f-display:"Dela Gothic One","Zen Kaku Gothic New",system-ui,sans-serif;
+  --f-kanji:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Zen Kaku Gothic New",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{background:var(--ink);color:var(--paper)}
+body{font-family:var(--f-body);font-size:16px;line-height:1.6;overflow-x:hidden}
+#energy{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.75}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* HERO */
+.hero{padding-block:3.5rem 2.5rem;display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center}
+.hero .kanji{font-family:var(--f-kanji);font-weight:800;font-size:clamp(5rem,16vw,10rem);line-height:.9;writing-mode:vertical-rl;color:var(--paper);text-shadow:0 0 30px rgba(138,92,255,.55),0 0 2px var(--cursed);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{text-shadow:0 0 55px rgba(138,92,255,.9),0 0 4px var(--cursed)}}
+.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cursed);font-weight:700}
+h1{font-family:var(--f-display);font-weight:400;font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.02;margin:.4rem 0 1rem;text-wrap:balance}
+h1 span{color:var(--blood)}
+.lead{color:var(--muted);max-width:52ch;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.6rem}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-family:var(--f-display);font-weight:400;font-size:1.6rem;color:var(--paper)}
+.stats small{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+h2{font-family:var(--f-display);font-weight:400;font-size:clamp(1.5rem,3.6vw,2.2rem);margin:0;display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+h2 .jp{font-family:var(--f-kanji);color:var(--cursed);font-size:.75em}
+section{padding-block:2.5rem}
+.sub{color:var(--muted);margin:.4rem 0 1.6rem;max-width:60ch}
+
+/* FICHAS (talismãs) */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);padding:1.3rem 1.2rem 1.2rem 1.2rem;overflow:hidden;cursor:pointer;transition:transform .25s,border-color .25s;outline:none}
+.card:hover,.card:focus-visible{transform:translateY(-4px) rotate(-.4deg);border-color:var(--c,var(--cursed))}
+.card:focus-visible{box-shadow:0 0 0 2px var(--c,var(--cursed))}
+.card .glyph{position:absolute;right:-.1em;top:-.15em;font-family:var(--f-kanji);font-weight:800;font-size:7.5rem;line-height:1;color:var(--c);opacity:.14;pointer-events:none;transition:opacity .3s}
+.card:hover .glyph,.card.open .glyph{opacity:.32}
+.card .tag{display:inline-block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--c);border:1px solid var(--c);padding:.1rem .5rem;font-weight:700}
+.card h3{font-family:var(--f-display);font-weight:400;font-size:1.35rem;margin:.7rem 0 .1rem}
+.card .jpname{font-family:var(--f-kanji);color:var(--muted);font-size:.9rem}
+.card p{margin:.7rem 0 0;color:var(--muted);font-size:.93rem}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;margin:.9rem 0 0;font-size:.85rem;max-height:0;overflow:hidden;transition:max-height .35s}
+.card.open dl{max-height:12rem}
+.card dt{color:var(--c);font-weight:700}
+.card dd{margin:0;color:var(--paper)}
+.card .hint{margin-top:.8rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* DOMÍNIOS */
+.domains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+.domain{border-top:3px solid var(--c);padding:1.2rem 0 0}
+.domain .big{font-family:var(--f-kanji);font-weight:800;font-size:2.1rem;line-height:1.1;color:var(--paper)}
+.domain h3{font-family:var(--f-display);font-weight:400;margin:.5rem 0 .1rem;font-size:1.1rem;color:var(--c)}
+.domain .who{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.domain p{color:var(--muted);font-size:.92rem;margin:.6rem 0 0}
+
+/* GRAUS */
+.grades{display:flex;flex-direction:column;border:1px solid var(--line)}
+.grade{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;padding:.9rem 1rem;border-bottom:1px solid var(--line);align-items:center}
+.grade:last-child{border-bottom:0}
+.grade b{font-family:var(--f-display);font-weight:400;font-size:1rem}
+.grade span{color:var(--muted);font-size:.92rem}
+.bar{height:6px;background:var(--line);margin-top:.4rem;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--cursed),var(--blood))}
+
+/* Selo secreto */
+footer{padding-block:2.5rem 3rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.8rem}
+#seal{width:52px;height:52px;display:grid;place-items:center;border:2px solid var(--blood);color:var(--blood);font-family:var(--f-kanji);font-weight:800;font-size:1.5rem;background:transparent;cursor:pointer;transform:rotate(-6deg);opacity:.55;transition:opacity .2s, transform .15s;-webkit-tap-highlight-color:transparent}
+#seal:hover{opacity:.9}
+#seal:active{transform:rotate(-6deg) scale(.92)}
+#seal:focus-visible{outline:2px solid var(--blood);outline-offset:3px}
+
+/* DOMÍNIO / PRESENTE */
+#domain{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#1a0f2e 0%,#05030a 70%);clip-path:circle(0% at 50% 50%);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1);overflow-y:auto}
+#domain.on{clip-path:circle(150% at 50% 50%)}
+#spark{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.chant{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+.chant div{font-family:var(--f-kanji);font-weight:800;font-size:clamp(3rem,13vw,8rem);letter-spacing:.1em;color:var(--paper);text-shadow:0 0 40px var(--cursed);opacity:0}
+.chant small{display:block;font-family:var(--f-body);font-size:.95rem;letter-spacing:.4em;color:var(--cursed);margin-top:.6rem;text-shadow:none}
+#domain.on .chant div{animation:chant 2.4s ease forwards .9s}
+@keyframes chant{0%{opacity:0;transform:scale(1.4);filter:blur(10px)}25%,70%{opacity:1;transform:scale(1);filter:blur(0)}100%{opacity:0;transform:scale(.9);filter:blur(6px)}}
+.gift{position:relative;z-index:2;text-align:center;max-width:640px;padding:3rem max(16px,env(safe-area-inset-right,0px)) 3rem max(16px,env(safe-area-inset-left,0px));opacity:0;transform:translateY(20px)}
+#domain.on .gift{animation:rise 1.2s ease forwards 3.2s}
+@keyframes rise{to{opacity:1;transform:none}}
+.gift .eyebrow{color:var(--blood)}
+.gift .name{font-family:var(--f-display);font-weight:400;font-size:clamp(3.6rem,15vw,7.5rem);line-height:1;margin:.6rem 0 .2rem;background:linear-gradient(180deg,var(--paper) 30%,var(--cursed));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(138,92,255,.5))}
+.gift .domname{font-family:var(--f-kanji);font-size:1.1rem;color:var(--muted);margin:0 0 1.6rem}
+.gift p{font-size:1.08rem;line-height:1.7;margin:0 auto 1rem;max-width:46ch;color:var(--paper)}
+.gift .sig{color:var(--muted);font-size:.95rem;margin-top:1.4rem}
+.ticket{display:inline-flex;align-items:center;gap:.8rem;margin:1rem 0 .6rem;padding:.7rem 1.1rem;border:1px dashed var(--blood);color:var(--paper);font-size:.9rem;text-align:left}
+.ticket b{font-family:var(--f-kanji);font-size:1.6rem;color:var(--blood)}
+#close{margin-top:1.8rem;background:transparent;color:var(--muted);border:1px solid var(--line);padding:.55rem 1.1rem;font:inherit;font-size:.82rem;cursor:pointer}
+#close:hover,#close:focus-visible{color:var(--paper);border-color:var(--cursed);outline:none}
+
+@media (max-width:820px){.cards,.domains{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){
+  .hero{grid-template-columns:1fr;padding-block:2rem 1.5rem}
+  .hero .kanji{writing-mode:horizontal-tb;font-size:4.5rem}
+  .cards,.domains{grid-template-columns:1fr}
+  .grade{grid-template-columns:1fr;gap:.2rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+
+<canvas id="energy" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="kanji" aria-hidden="true">呪術</div>
+    <div>
+      <div class="eyebrow">Escola Técnica Jujutsu · Tóquio</div>
+      <h1>Arquivo <span>Amaldiçoado</span></h1>
+      <p class="lead">Fichas de feiticeiros, técnicas e expansões de domínio do mundo de Jujutsu Kaisen. Toque nas fichas para abrir os detalhes.</p>
+      <div class="stats">
+        <div><b>6</b><small>Feiticeiros</small></div>
+        <div><b>3</b><small>Domínios</small></div>
+        <div><b>20</b><small>Dedos do Sukuna</small></div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Fichas de feiticeiros <span class="jp">術師</span></h2>
+    <p class="sub">Cada ficha guarda a técnica amaldiçoada e uma curiosidade do personagem.</p>
+    <div class="cards">
+      <article class="card" tabindex="0" style="--c:#ff5a4e">
+        <div class="glyph">虎</div>
+        <span class="tag">1º ano</span>
+        <h3>Yuji Itadori</h3>
+        <div class="jpname">虎杖 悠仁</div>
+        <p>Engoliu um dedo do Sukuna para salvar os amigos e virou o recipiente do Rei das Maldições.</p>
+        <dl><dt>Estilo</dt><dd>Punho Divergente</dd><dt>Força</dt><dd>Físico absurdo e resistência a veneno</dd><dt>Golpe</dt><dd>Black Flash</dd></dl>
+        <div class="hint">Tocar para abrir</div>
+      </article>
+      <article class="card" tabindex="0" style="--c:#7fd4ff">
+        <div class="glyph">無</div>
+        <span class="tag">Grau especial</span>
+        <h3>Satoru Gojo</h3>
+        <div class="jpname">五条 悟</div>
+        <p>O feiticeiro mais forte da atualidade. Professor da turma do 1º ano e dono dos Seis Olhos.</p>
+        <dl><dt>Técnica</dt><dd>Ilimitado (Infinito)</dd><dt>Ataques</dt><dd>Azul, Vermelho e Roxo</dd><dt>Domínio</dt><dd>Vazio Infinito</dd></dl>
+        <div class="hint">Tocar para abrir</div>
+      </article>
+      <article class="card" tabindex="0" style="--c:#6f8cff">
+        <div class="glyph">影</div>
+        <span class="tag">1º ano</span>
+        <h3>Megumi Fushiguro</h3>
+        <div class="jpname">伏黒 恵</div>
+        <p>Calmo e estratégico, invoca shikigamis a partir das próprias sombras.</p>
+        <dl><dt>Técnica</dt><dd>Dez Sombras</dd><dt>Shikigamis</dt><dd>Cães Divinos, Nue, Sapo</dd><dt>Trunfo</dt><dd>Mahoraga</dd></dl>
+        <div class="hint">Tocar para abrir</div>
+      </article>
+      <article class="card" tabindex="0" style="--c:#ff7ac0">
+        <div class="glyph">釘</div>
+        <span class="tag">1º ano</span>
+        <h3>Nobara Kugisaki</h3>
+        <div class="jpname">釘崎 野薔薇</div>
+        <p>Veio do interior para Tóquio e luta com martelo, pregos e muita atitude.</p>
+        <dl><dt>Técnica</dt><dd>Boneco de Palha</dd><dt>Armas</dt><dd>Martelo e pregos</dd><dt>Golpe</dt><dd>Ressonância</dd></dl>
+        <div class="hint">Tocar para abrir</div>
+      </article>
+      <article class="card" tabindex="0" style="--c:#f2b84b">
+        <div class="glyph">七</div>
+        <span class="tag">Grau 1</span>
+        <h3>Kento Nanami</h3>
+        <div class="jpname">七海 建人</div>
+        <p>Ex-assalariado que voltou a ser feiticeiro. Odeia hora extra e trabalha com precisão.</p>
+        <dl><dt>Técnica</dt><dd>Proporção 7:3</dd><dt>Extra</dt><dd>Fica mais forte depois do expediente</dd><dt>Arma</dt><dd>Lâmina enfaixada</dd></dl>
+        <div class="hint">Tocar para abrir</div>
+      </article>
+      <article class="card" tabindex="0" style="--c:#d4263b">
+        <div class="glyph">宿</div>
+        <span class="tag">Maldição</span>
+        <h3>Ryomen Sukuna</h3>
+        <div class="jpname">両面 宿儺</div>
+        <p>O Rei das Maldições. Seu poder foi dividido em vinte dedos espalhados pelo Japão.</p>
+        <dl><dt>Técnicas</dt><dd>Desmantelar e Clivar</dd><dt>Fogo</dt><dd>Fuga (seta de fogo)</dd><dt>Domínio</dt><dd>Santuário Malevolente</dd></dl>
+        <div class="hint">Tocar para abrir</div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Expansões de domínio <span class="jp">領域展開</span></h2>
+    <p class="sub">A técnica máxima de um feiticeiro: criar um espaço próprio onde qualquer ataque acerta com certeza.</p>
+    <div class="domains">
+      <div class="domain" style="--c:#7fd4ff">
+        <div class="big">無量空処</div>
+        <h3>Vazio Infinito</h3>
+        <div class="who">Satoru Gojo</div>
+        <p>Enche a mente do alvo com informação infinita até ele não conseguir fazer mais nada.</p>
+      </div>
+      <div class="domain" style="--c:#d4263b">
+        <div class="big">伏魔御廚子</div>
+        <h3>Santuário Malevolente</h3>
+        <div class="who">Ryomen Sukuna</div>
+        <p>Um domínio sem barreira que corta tudo dentro do alcance sem parar.</p>
+      </div>
+      <div class="domain" style="--c:#6f8cff">
+        <div class="big">嵌合暗翳庭</div>
+        <h3>Jardim das Sombras Quiméricas</h3>
+        <div class="who">Megumi Fushiguro</div>
+        <p>Inunda o chão de sombras, onde os shikigamis podem surgir de qualquer lugar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Graus de maldição <span class="jp">等級</span></h2>
+    <p class="sub">Como a Escola Jujutsu classifica feiticeiros e maldições pelo nível de perigo.</p>
+    <div class="grades">
+      <div class="grade"><b>Grau 4</b><div><span>Vence com um bastão de madeira</span><div class="bar"><i style="width:15%"></i></div></div></div>
+      <div class="grade"><b>Grau 3</b><div><span>Uma arma de fogo resolve</span><div class="bar"><i style="width:32%"></i></div></div></div>
+      <div class="grade"><b>Grau 2</b><div><span>Precisa de uma espingarda</span><div class="bar"><i style="width:50%"></i></div></div></div>
+      <div class="grade"><b>Grau 1</b><div><span>Nem um tanque garante</span><div class="bar"><i style="width:72%"></i></div></div></div>
+      <div class="grade"><b>Especial</b><div><span>Ameaça de nível catástrofe</span><div class="bar"><i style="width:100%"></i></div></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Arquivo Amaldiçoado · página feita por fã</span>
+    <button id="seal" type="button" aria-label="Selo">封</button>
+  </footer>
+</div>
+
+<div id="domain" aria-hidden="true">
+  <canvas id="spark"></canvas>
+  <div class="chant"><div>領域展開<small>EXPANSÃO DE DOMÍNIO</small></div></div>
+  <div class="gift" role="dialog" aria-label="Surpresa">
+    <div class="eyebrow">Domínio ativado · alvo encontrado</div>
+    <div class="name">Sophia</div>
+    <div class="domname">ソフィア · Grau especial em ser amiga</div>
+    <p>Esse site inteiro era pra você.</p>
+    <p>Ontem foi o bottom do Itadori, mas só ele parecia pouco. Então eu criei um domínio inteiro de Jujutsu com o seu nome escondido dentro dele.</p>
+    <div class="ticket"><b>虎</b><span>Presente nº 1: bottom do Itadori ✓<br>Presente nº 2: este domínio ✓</span></div>
+    <p>Obrigado por ser uma amiga tão incrível. Se você fosse uma feiticeira, com certeza seria de grau especial. 💜</p>
+    <div class="sig">— de quem te deu o bottom</div>
+    <button id="close" type="button">Desfazer domínio</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Fichas: abrir/fechar
+  document.querySelectorAll('.card').forEach(c=>{
+    const t=()=>{c.classList.toggle('open');const h=c.querySelector('.hint');h.textContent=c.classList.contains('open')?'Tocar para fechar':'Tocar para abrir'};
+    c.addEventListener('click',t);
+    c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
+  });
+
+  // Energia amaldiçoada de fundo
+  const cv=document.getElementById('energy'),x=cv.getContext('2d');
+  let W,H,P=[];
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+  size();addEventListener('resize',size);
+  for(let i=0;i<70;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.5,v:Math.random()*.6+.2,a:Math.random()*Math.PI*2,h:Math.random()<.18});
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(const p of P){
+      p.y-=p.v;p.a+=.02;p.x+=Math.sin(p.a)*.4;
+      if(p.y<-10){p.y=H+10;p.x=Math.random()*W}
+      x.beginPath();x.arc(p.x,p.y,p.r,0,7);
+      x.fillStyle=p.h?'rgba(212,38,59,.7)':'rgba(138,92,255,.6)';
+      x.shadowBlur=12;x.shadowColor=p.h?'#d4263b':'#8a5cff';x.fill();
+    }
+    if(!reduce)requestAnimationFrame(draw);
+  }
+  draw();
+
+  // Selo secreto: 3 toques rápidos
+  const seal=document.getElementById('seal'),dom=document.getElementById('domain');
+  let taps=0,timer;
+  seal.addEventListener('click',()=>{
+    taps++;clearTimeout(timer);
+    seal.style.opacity=.55+taps*.15;
+    if(taps>=3){taps=0;seal.style.opacity='';open()}
+    else timer=setTimeout(()=>{taps=0;seal.style.opacity=''},1500);
+  });
+
+  // Faíscas do domínio
+  const sc=document.getElementById('spark'),s=sc.getContext('2d');let S=[],run=false;
+  function burst(){
+    sc.width=innerWidth;sc.height=innerHeight;S=[];
+    const cx=sc.width/2,cy=sc.height/2;
+    for(let i=0;i<160;i++){const a=Math.random()*Math.PI*2,sp=Math.random()*6+2;S.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,c:['#8a5cff','#d4263b','#ece4d6','#7fd4ff'][i%4]})}
+  }
+  function loop(){
+    if(!run)return;
+    s.fillStyle='rgba(5,3,10,.22)';s.fillRect(0,0,sc.width,sc.height);
+    for(const p of S){p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy*=.985;p.l-=.006;if(p.l<=0){p.x=sc.width/2;p.y=sc.height/2;const a=Math.random()*7,sp=Math.random()*3+1;p.vx=Math.cos(a)*sp;p.vy=Math.sin(a)*sp;p.l=1}
+      s.globalAlpha=Math.max(p.l,0)*.8;s.fillStyle=p.c;s.beginPath();s.arc(p.x,p.y,2,0,7);s.fill()}
+    s.globalAlpha=1;requestAnimationFrame(loop);
+  }
+  function open(){
+    dom.setAttribute('aria-hidden','false');
+    dom.classList.add('on');
+    if(!reduce){burst();run=true;setTimeout(loop,600)}
+  }
+  document.getElementById('close').addEventListener('click',()=>{
+    dom.classList.remove('on');dom.setAttribute('aria-hidden','true');
+    setTimeout(()=>{run=false;s.clearRect(0,0,sc.width,sc.height)},1400);
+  });
+})();
+</script>
